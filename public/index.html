@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>穿墙枪手</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <header><h1>穿墙枪手</h1><span id="net">连接中…</span></header>
+  <section id="menu" class="panel">
+    <input id="name" maxlength="12" placeholder="你的昵称" value="玩家">
+    <label>角色偏好
+      <select id="pref"><option value="random">随机分配</option><option value="shooter">优先开枪者</option><option value="dodger">优先躲枪者</option></select>
+    </label>
+    <button id="create">创建房间</button>
+    <div class="join"><input id="roomCode" maxlength="6" placeholder="输入6位房间码"><button id="join">加入房间</button></div>
+    <p id="menuMsg">创建房间后，把房间码发给朋友即可在线对战。</p>
+  </section>
+  <section id="lobby" class="panel hidden">
+    <div class="roomline">房间码：<strong id="code"></strong><button id="copy">复制</button></div>
+    <div id="players"></div>
+    <p id="lobbyMsg">等待另一名玩家加入…</p>
+    <div class="actions"><button id="ready">准备</button><button id="start" disabled>开始游戏</button></div>
+  </section>
+  <section id="game" class="hidden">
+    <div class="hud"><span id="role">等待开始</span><span id="ammo"></span><span id="timer"></span></div>
+    <canvas id="arena" width="1000" height="600"></canvas>
+    <div class="mobile-controls">
+      <div class="dpad">
+        <button data-key="up">▲</button><div><button data-key="left">◀</button><button data-key="down">▼</button><button data-key="right">▶</button></div>
+      </div>
+      <span>移动</span>
+    </div>
+    <p class="hint">电脑：WASD / 方向键移动，鼠标瞄准并点击射击。手机：方向键移动，点击场地瞄准射击。</p>
+  </section>
+  <section id="result" class="panel hidden"><h2 id="resultTitle"></h2><p id="resultText"></p><button id="next">下一局（交换角色）</button><button id="back">返回主菜单</button></section>
+</div>
+<script src="/socket.io/socket.io.js"></script><script src="/client.js"></script>
+</body></html>
